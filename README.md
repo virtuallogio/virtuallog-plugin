@@ -1,1 +1,1 @@
-# virtuallog-mcp
+# virtuallog-plugin
