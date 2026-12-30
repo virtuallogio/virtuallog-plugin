@@ -10,7 +10,7 @@
     {
       "name": "virtuallog",
       "source": "./plugins/virtuallog",
-      "description": "Install VirtualLog in your AWS account, send it logs from your application and ask Claude about them."
+      "description": "Install VirtualLog in your AWS account and send it logs from your application."
     }
   ]
 }

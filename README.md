@@ -1,7 +1,7 @@
 # VirtualLog plugin for Claude
 
-Install [VirtualLog](https://virtuallog.io) in your AWS account, send it logs
-from your application and ask Claude about them.
+Install [VirtualLog](https://virtuallog.io) in your AWS account and send it logs
+from your application.
 
 In Claude Code:
 
@@ -10,7 +10,7 @@ In Claude Code:
 /plugin install virtuallog@virtuallog
 ```
 
-What the plugin does, what it needs and where your data goes:
+What the plugin does and what it needs:
 [plugins/virtuallog/README.md](plugins/virtuallog/README.md).
 
 ## For contributors
