@@ -1,8 +1,8 @@
 {
   "name": "virtuallog",
   "displayName": "VirtualLog",
-  "version": "1.0.0",
-  "description": "Install VirtualLog in your AWS account, send it logs from your application and ask Claude about them.",
+  "version": "1.1.0",
+  "description": "Install VirtualLog in your AWS account and send it logs from your application.",
   "author": {
     "name": "Virtual Sky S.R.L.",
     "email": "support@virtuallog.io",
@@ -11,23 +11,10 @@
   "homepage": "https://virtuallog.io",
   "repository": "https://github.com/virtuallogio/virtuallog-plugin",
   "license": "MIT",
-  "keywords": ["logs", "log-management", "observability", "aws", "mcp"],
+  "keywords": ["logs", "log-management", "observability", "aws"],
   "icon": "./.claude-plugin/icon.png",
-  "documentationUrl": "https://virtuallog.io/connect-an-ai-app",
+  "documentationUrl": "https://virtuallog.io/getting-started",
   "supportUrl": "https://virtuallog.io/contact",
   "privacyPolicyUrl": "https://virtuallog.io/privacy",
-  "termsOfServiceUrl": "https://virtuallog.io/terms",
-  "userConfig": {
-    "mcp_address": {
-      "type": "string",
-      "title": "Address of your VirtualLog for AI apps",
-      "description": "Copy it from Settings > AI Apps in your VirtualLog, for example https://logs.example.com/virtuallog-mcp. Leave it empty if you don't have VirtualLog yet or you are on the Free plan: the skills work without it."
-    }
-  },
-  "mcpServers": {
-    "virtuallog": {
-      "type": "http",
-      "url": "${user_config.mcp_address}"
-    }
-  }
+  "termsOfServiceUrl": "https://virtuallog.io/terms"
 }

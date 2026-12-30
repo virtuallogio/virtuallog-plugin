@@ -23,6 +23,8 @@ application: https://github.com/virtuallogio/virtuallog-sample-todo
   other applications and the server keep sending logs.
 - **Logging never breaks the application.** A log that can't be sent must not
   fail a request or slow it down.
+- **Don't read the customer's logs.** This skill sends logs. From VirtualLog it
+  needs at most the names and types of the fields.
 - **No secrets in logs:** no passwords, tokens or card numbers. Log personal
   data only when it is needed to find something later.
 
@@ -126,12 +128,13 @@ send one.
 
 Before you choose the fields, look at the ones that already exist:
 
-- **Claude is connected to VirtualLog:** call `list_attributes`, with a `start`
-  months back, because it reads only the last 24 hours by default. It returns
-  every field with its type. `error.code` in the list means that `error` is an
-  object.
-- **Not connected:** ask the customer whether other applications already send
-  logs. If they do, the customer looks at a few of them in **Search**.
+- **If Claude already has VirtualLog's tool `list_attributes`,** call it with a
+  `start` months back, because it covers only the last 24 hours by default. It
+  returns the names of the fields and their types, not the logs. `error.code` in
+  the list means that `error` is an object.
+- **If not,** ask the customer whether other applications already send logs. If
+  they do, the customer looks at the fields in **Search**. Don't ask for the
+  tool to be installed: this skill works without it.
 
 If a field already exists, send it with the same type, or use another name.
 
@@ -191,8 +194,7 @@ change many files.
    | Blocked by the browser | See "From a web page" in step 2 |
 
 3. Check that it arrived, with its `sessionId`: the same one for the page and
-   the server. If Claude is connected to VirtualLog, search for that
-   `sessionId`. If not, the customer opens **Search** in VirtualLog, where the
-   log shows up within a second or two.
+   the server. The customer opens **Search** in VirtualLog, where the log shows
+   up within a second or two.
 
 Finish by saying what is logged now, and where.

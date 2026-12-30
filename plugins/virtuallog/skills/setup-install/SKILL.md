@@ -1,6 +1,6 @@
 ---
 name: setup-install
-description: How to install VirtualLog in an AWS account and set it up. Use when someone wants to install VirtualLog, choose between the Simple and Advanced install, fill in its CloudFormation parameters, estimate its AWS costs, add a domain or HTTPS, sign in for the first time, or connect Claude to it.
+description: How to install VirtualLog in an AWS account and set it up. Use when someone wants to install VirtualLog, choose between the Simple and Advanced install, fill in its CloudFormation parameters, estimate its AWS costs, add a domain or HTTPS, or sign in for the first time.
 ---
 
 # Install VirtualLog
@@ -117,17 +117,10 @@ once, in the browser. Don't ask for the new one.
 
 To send logs next, use the skill `integrate-app`.
 
-## 6. Connect Claude
+## 6. AI apps (optional)
 
-It needs the Enterprise plan or its trial, version 1.2.0 or later, and HTTPS.
-
-1. An administrator opens **Settings → AI Apps**, turns the connections on and
-   allows Claude.
-2. Copy the address from that page. It ends in `/virtuallog-mcp`.
-3. In Claude Code, run `/plugin configure virtuallog` and paste the address. Then run `/mcp`, choose `virtuallog`, sign in and click **Allow**.
-
-For Claude on the web and the other AI apps, follow
+VirtualLog has its own MCP server, so that Claude and other AI apps can answer
+questions from the logs. It isn't part of this plugin and nothing here needs it.
+It is off until an administrator turns it on, and it needs the Enterprise plan
+or its trial, and HTTPS. If the customer asks about it, point to
 https://virtuallog.io/connect-an-ai-app.
-
-Before they turn it on, tell them that what Claude reads, log content included,
-is sent to Anthropic.
