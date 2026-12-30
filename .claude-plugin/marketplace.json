@@ -1,0 +1,16 @@
+{
+  "name": "virtuallog",
+  "description": "The VirtualLog plugin for Claude",
+  "owner": {
+    "name": "Virtual Sky S.R.L.",
+    "email": "support@virtuallog.io",
+    "url": "https://virtuallog.io"
+  },
+  "plugins": [
+    {
+      "name": "virtuallog",
+      "source": "./plugins/virtuallog",
+      "description": "Install VirtualLog in your AWS account, send it logs from your application and ask Claude about them."
+    }
+  ]
+}
