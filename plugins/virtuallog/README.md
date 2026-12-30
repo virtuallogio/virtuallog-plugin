@@ -41,7 +41,15 @@ don't read them, and the plugin sends us nothing.
 To ask Claude about your logs, connect it to your VirtualLog. That is separate
 from this plugin: [Connect an AI App](https://virtuallog.io/connect-an-ai-app).
 
-Questions: support@virtuallog.io.
+## If something doesn't work
+
+- **Claude doesn't use a skill:** run `/plugin` and check that `virtuallog` is
+  enabled, then call the skill by name: `/virtuallog:setup-install` or
+  `/virtuallog:integrate-app`.
+- **A log doesn't arrive:** ask Claude "Why doesn't my test log arrive?". The
+  skill `integrate-app` knows what each answer from VirtualLog means.
+
+Questions and security reports: support@virtuallog.io.
 
 ## License
 
