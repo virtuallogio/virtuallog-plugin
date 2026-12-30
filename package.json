@@ -1,0 +1,16 @@
+{
+  "name": "virtuallog-plugin",
+  "private": true,
+  "description": "Checks for the VirtualLog plugin. The plugin itself has no dependencies.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "yaml": "2.9.1"
+  }
+}
