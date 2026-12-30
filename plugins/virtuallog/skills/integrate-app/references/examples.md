@@ -37,7 +37,10 @@ export const send = async (entry: Fields): Promise<void> => {
       body: JSON.stringify(entry),
       signal: AbortSignal.timeout(5000),
     })
-    if (!res.ok) console.warn(`VirtualLog answered ${res.status}`)
+    // 207 means that VirtualLog refused the log and says why
+    if (res.status !== 201) {
+      console.warn(`VirtualLog answered ${res.status}: ${await res.text()}`)
+    }
   } catch {
     console.warn('VirtualLog could not be reached')
   }
@@ -145,7 +148,14 @@ const write = (level: Level) => (message: string, fields: Fields = {}): void => 
       headers: { 'content-type': 'application/json', 'x-api-key': API_KEY },
       body: JSON.stringify(entry),
       keepalive: true, // also sends when the page closes
-    }).catch(() => {})
+    })
+      .then(async (res) => {
+        // 207 means that VirtualLog refused the log and says why
+        if (res.status !== 201) {
+          console.warn(`VirtualLog answered ${res.status}: ${await res.text()}`)
+        }
+      })
+      .catch(() => {})
   } catch {
     console.warn(`Not logged, the fields are not valid JSON: ${message}`)
   }
@@ -176,7 +186,7 @@ export const request = async (path: string, init: RequestInit = {}) => {
   } catch (err) {
     // A request that the page itself cancelled is not a failure
     if (!init.signal?.aborted || init.signal.reason?.name === 'TimeoutError') {
-      log.error('Server not reachable', { method, path, error: String(err) })
+      log.error('Server not reachable', { method, path, errorMessage: String(err) })
     }
     throw err
   }
@@ -227,7 +237,7 @@ try {
   await log.error('Import failed', {
     module: 'import',
     duration: duration(),
-    error: err instanceof Error ? err.message : String(err),
+    errorMessage: err instanceof Error ? err.message : String(err),
   })
   throw err
 }
@@ -265,8 +275,11 @@ def log(level, message, **fields):
         res = requests.post(
             ENDPOINT, json=entry, headers={"x-api-key": API_KEY}, timeout=5
         )
-        if not res.ok:
-            print(f"VirtualLog answered {res.status_code}")
+        # 207 means that VirtualLog refused the log and says why
+        if res.status_code != 201:
+            print(f"VirtualLog answered {res.status_code}: {res.text}")
+    except TypeError:
+        print(f"Not logged, the fields are not valid JSON: {message}")
     except requests.RequestException:
         print("VirtualLog could not be reached")
 

@@ -98,7 +98,7 @@ the customer look the same:
 | `sessionId` | The visit that the log belongs to |
 | `userName` | The signed-in user |
 | `duration` | For something that took time: a number, in milliseconds |
-| `error` | The text of the error |
+| `errorMessage` | The text of the error |
 
 Anything else goes in a field of its own: `orderId`, `status`, `version`.
 
@@ -109,11 +109,31 @@ VirtualLog filters by exact values. A message with a value inside, such as
 `Order 1042 paid`, is different every time and can't be counted. Write the
 message `Order paid` and the field `orderId`.
 
-Keep the type of a field the same everywhere. If `orderId` is a number in one log
-and a text in another, they are not counted together.
-
 VirtualLog orders logs by the time when it receives them, so send each one as it
 happens.
+
+### One type for each field
+
+A field needs the same type in all the applications that send to this
+VirtualLog. If `duration` is a number everywhere and one application sends the
+text `412 ms`, that log is stored, but it can't be filtered or counted by
+`duration`. Once a field is stored as an object, VirtualLog refuses every log
+where it is a text or a number.
+
+That is why the text of an error goes in `errorMessage`. The field `error` stays
+free for an object, with `code`, `message` and `stack`, if the customer wants to
+send one.
+
+Before you choose the fields, look at the ones that already exist:
+
+- **Claude is connected to VirtualLog:** call `list_attributes`, with a `start`
+  months back, because it reads only the last 24 hours by default. It returns
+  every field with its type. `error.code` in the list means that `error` is an
+  object.
+- **Not connected:** ask the customer whether other applications already send
+  logs. If they do, the customer looks at a few of them in **Search**.
+
+If a field already exists, send it with the same type, or use another name.
 
 ## 4. `sessionId`
 
@@ -141,7 +161,7 @@ Start with what someone will ask about later:
 | Who uses the application, and when | One log for each sign-in |
 | What people do | One log for each important action, such as `Order paid` |
 | How long a process takes | One log when it ends, with `duration` |
-| What failed, and for whom | One `error` log, with the user and `error` |
+| What failed, and for whom | One `error` log, with the user and `errorMessage` |
 | What a release changed | One log at each release, with `version` |
 
 For a process, write a single log at its end, also when it fails, with
@@ -155,11 +175,13 @@ change many files.
 
 1. Start the application and do something that writes a log. Send it from the
    application, not with a separate command, so that you test what will run. In
-   a web application, send one from the page and one from the server.
+   a web application, send one from the page and one from the server. Make one
+   of them an `error` log.
 2. VirtualLog answers `201` with `{"status":"success","count":1}`. Otherwise:
 
    | Answer | Cause |
    | - | - |
+   | `207` | A log was refused, and `rejected` says why. Usually one of its fields is already stored as an object: see "One type for each field" in step 3 |
    | `401` | The header `x-api-key` is missing |
    | `403` | The key is wrong, was deleted, or has the role `READ_ONLY` |
    | `413` | The request is larger than 6 MB |
